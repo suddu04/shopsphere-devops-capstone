@@ -1,0 +1,44 @@
+
+name: ShopSphere CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r app/api/requirements.txt
+          pip install pytest
+
+      - name: Run API tests
+        env:
+          PYTHONPATH: app/api
+          DATABASE_URL: sqlite://
+        run: |
+          python -m pytest app/api/tests -v
+
+      - name: Build API Docker image
+        run: |
+          docker build -t shopsphere-api:ci ./app/api
+
+      - name: Build frontend Docker image
+        run: |
+          docker build -t shopsphere-frontend:ci ./app/frontend
