@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>ShopSphere</h1>
+    <p>Your one-stop online shopping store</p>
+    <button onclick="viewCart()">Cart (<span id="cart-count">0</span>)</button>
+</header>
+
+<main>
+    <h2>Our Products</h2>
+    <div id="products" class="products"></div>
+
+    <section id="cart-section">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <button onclick="placeOrder()">Place Order</button>
+    </section>
+
+    <p id="message"></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
